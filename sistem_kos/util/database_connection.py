@@ -5,13 +5,13 @@ import mysql.connector
 
 class ConnectionHelper:
     """Satu-satunya pintu koneksi ke MySQL. Kredensial dapat diganti lewat
-    environment variable (KOS_DB_HOST, KOS_DB_USER, KOS_DB_PASSWORD, ...)."""
+    environment variable (db_kos, db_kos_USER, db_kos_PASSWORD, ...)."""
 
-    HOST = os.getenv("KOS_DB_HOST", "localhost")
-    PORT = int(os.getenv("KOS_DB_PORT", "3306"))
-    USER = os.getenv("KOS_DB_USER", "root")
-    PASSWORD = os.getenv("KOS_DB_PASSWORD", "")
-    DATABASE = os.getenv("KOS_DB_NAME", "db_kos")
+    HOST = os.getenv("db_kos", "localhost")
+    PORT = int(os.getenv("db_kos_PORT", "3306"))
+    USER = os.getenv("db_kos_USER", "root")
+    PASSWORD = os.getenv("db_kos_PASSWORD", "")
+    DATABASE = os.getenv("db_kos_NAME", "db_kos")
 
     @classmethod
     def get_connection(cls):
